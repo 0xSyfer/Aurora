@@ -31,7 +31,7 @@ Aurora reads each post the way you see it, thinks like someone from the author�
 
 FREE: 10 AI replies a day, in your voice · 40 autopilot actions a day · Manual mode in every reply box · Haiku brain (bring your own key).
 PRO ($12/month or $99 once): Unlimited AI replies · Unlimited autopilot: likes, replies, follows, reposts · Sonnet and Opus brains · AI bookmarks that train your feed.
-Want every Syfer app? The Syfer Suite unlocks Aurora, Flock, Snip, Sniff and Pyre: $24/month or $199 once.
+Want every Syfer app? Fusion unlocks Aurora, Flock, Snip, Sniff and Pyre: $24/month or $199 once.
 
 PRIVATE BY DESIGN
 • No X password, ever
