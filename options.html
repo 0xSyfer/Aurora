@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aurora · Settings</title>
+  <link rel="icon" type="image/png" href="icons/icon32.png" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <aside class="side">
+    <div class="logo">
+      <div class="lm" id="logoMascot"></div>
+      <div><b>Aurora</b><small id="ver">Your X agent</small></div>
+    </div>
+    <nav id="nav">
+      <a href="#brain"><span data-icon="sparkles"></span>AI brain</a>
+      <a href="#general"><span data-icon="zap"></span>Autopilot</a>
+      <a href="#filters"><span data-icon="filter"></span>Filters</a>
+      <a href="#reply"><span data-icon="message"></span>Replies</a>
+      <a href="#like"><span data-icon="heart"></span>Likes</a>
+      <a href="#follow"><span data-icon="userPlus"></span>Follows</a>
+      <a href="#retweet"><span data-icon="repeat"></span>Reposts</a>
+      <a href="#bookmark"><span data-icon="bookmark"></span>Bookmarks</a>
+    </nav>
+    <div class="saved" id="saved"><span data-icon="check"></span><span id="savedTxt">Saved automatically</span></div>
+  </aside>
+
+  <main>
+    <header class="intro">
+      <h1>Set up Aurora <span>in two minutes.</span></h1>
+      <p>Everything saves on its own. No subscription, no cap: you only pay for the AI, straight to Anthropic, a few cents a day.</p>
+    </header>
+
+    <!-- ============ BRAIN ============ -->
+    <section class="card" id="brain">
+      <div class="card-head">
+        <span class="badge" data-icon="sparkles"></span>
+        <div class="ch-txt"><h2>AI brain</h2><p>Aurora writes with Claude. Your key stays on this computer.</p></div>
+      </div>
+      <div class="card-body">
+        <div class="field col">
+          <div class="lbl"><b>Claude API key</b><small>Create a key in the Claude Console and add a few dollars of credit. With Haiku, $5 covers around 12,000 replies.</small></div>
+          <div class="key">
+            <input type="password" data-path="ai.apiKey" placeholder="sk-ant-…" autocomplete="off" spellcheck="false" />
+            <button class="ghost" id="showKey" type="button" title="Show or hide"></button>
+            <a class="ghost link" href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Get a key <span data-icon="external"></span></a>
+          </div>
+        </div>
+
+        <div class="field col">
+          <div class="lbl"><b>Model</b><small>Measured cost for 1,000 replies.</small></div>
+          <div class="models" data-path="ai.model"></div>
+        </div>
+
+        <div class="field col">
+          <div class="lbl"><b>Your writing style</b><small>Pick a starting point, then make it yours in your own words. Empty = “Natural”.</small></div>
+          <div class="presets" id="presets"></div>
+          <textarea data-path="ai.style" rows="5" placeholder="I talk like a crypto builder: short sentences, a bit of humor, never hashtags…"></textarea>
+        </div>
+
+        <div class="field"><div class="lbl"><b>Max words</b><small>Longer drafts are thrown away. Picking a style above sets it.</small></div><select data-path="ai.maxWords" data-num data-options="words"></select></div>
+        <div class="field col"><div class="lbl"><b>Never say</b> <em class="count" data-count="ai.neverSay"></em><small>Words or phrases Aurora must never use, one per line. Common AI phrases (“bold take”, “so true”, “love this”, em dashes…) are already blocked.</small></div><textarea data-path="ai.neverSay" data-list rows="3" placeholder="no cap&#10;lowkey&#10;fr"></textarea></div>
+
+        <div class="field"><div class="lbl"><b>Remove the final period</b><small>“so good.” becomes “so good”</small></div><input type="checkbox" class="switch" data-path="ai.cleanup.noFinalPeriod" /></div>
+        <div class="field"><div class="lbl"><b>Type like on a phone</b><small>Often skips commas and apostrophes: “gm, i'm up” becomes “gm im up”</small></div><input type="checkbox" class="switch" data-path="ai.cleanup.phone" /></div>
+        <div class="field"><div class="lbl"><b>Remove hashtags</b></div><input type="checkbox" class="switch" data-path="ai.cleanup.noHashtags" /></div>
+        <div class="field"><div class="lbl"><b>Remove emojis</b></div><input type="checkbox" class="switch" data-path="ai.cleanup.noEmojis" /></div>
+
+        <div class="tester">
+          <div class="lbl"><b>Try Aurora</b><small>Paste a post and see what she would reply. Click again for another pick. Uses your key (a tiny fraction of a cent).</small></div>
+          <textarea id="sample" rows="3">Just shipped my first Chrome extension after 3 weekends of work. Feels good to finally see it live</textarea>
+          <div class="t-row">
+            <button class="btn" id="testBtn" type="button"><span data-icon="wand"></span><span>Generate a reply</span></button>
+            <span class="t-meta" id="testMeta"></span>
+          </div>
+          <div class="bubble" id="testOut" hidden>
+            <div class="bm" id="bubbleMascot"></div>
+            <div class="bb"><b>You <span>· just now</span></b><p id="testText"></p></div>
+          </div>
+          <div class="drafts" id="testDrafts" hidden>
+            <div class="d-head">Drafts <span>Aurora writes several, drops the ones that sound off, then posts one at random</span></div>
+            <ul id="draftList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GENERAL ============ -->
+    <section class="card" id="general">
+      <div class="card-head">
+        <span class="badge" data-icon="zap"></span>
+        <div class="ch-txt"><h2>Autopilot</h2><p>How Aurora paces herself when she runs on your feed.</p></div>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="lbl"><b>Speed</b><small>Slower looks more natural.</small></div><div class="seg" data-path="general.speed" data-num data-options="speed"></div></div>
+        <div class="field"><div class="lbl"><b>Actions per session</b><small>Random number between the two.</small></div><div class="pair"><input type="number" min="1" data-path="general.sessionMin" /><span>to</span><input type="number" min="1" data-path="general.sessionMax" /></div></div>
+        <div class="field"><div class="lbl"><b>Number of sessions</b><small>Aurora stops after that.</small></div><input type="number" min="1" data-path="general.maxSessions" /></div>
+        <div class="field"><div class="lbl"><b>Break between sessions</b><small>In minutes, random between the two.</small></div><div class="pair"><input type="number" min="0" data-path="general.delayMin" /><span>to</span><input type="number" min="0" data-path="general.delayMax" /></div></div>
+        <div class="field"><div class="lbl"><b>Reload X after each break</b><small>A real page refresh for a fresh feed, then Aurora picks up where she left off.</small></div><input type="checkbox" class="switch" data-path="general.refreshAfterSession" /></div>
+        <div class="field"><div class="lbl"><b>Load new posts as soon as they show up</b></div><input type="checkbox" class="switch" data-path="general.clickNewPosts" /></div>
+        <div class="field"><div class="lbl"><b>Refresh if nothing matches after</b><small>Number of scrolls.</small></div><input type="number" min="1" data-path="general.emptyScrolls" /></div>
+        <div class="field"><div class="lbl"><b>Max actions with the same account</b><small>Over a rolling 24 hours.</small></div><input type="number" min="0" data-path="general.maxPerAccount24h" /></div>
+        <div class="field"><div class="lbl"><b>Max replies per day</b><small>Empty = unlimited. Your call.</small></div><input type="number" min="0" data-path="general.dailyCap" data-empty0 placeholder="∞" /></div>
+        <div class="field"><div class="lbl"><b>Show Aurora’s cursor</b><small>See her glide to each button, hover it and click, live on X.</small></div><input type="checkbox" class="switch" data-path="general.cursor" /></div>
+        <div class="field"><div class="lbl"><b>Show Aurora badges on posts</b><small>See why she acts on a post or skips it.</small></div><input type="checkbox" class="switch" data-path="general.debug" /></div>
+      </div>
+    </section>
+
+    <!-- ============ FILTERS ============ -->
+    <section class="card" id="filters">
+      <div class="card-head">
+        <span class="badge" data-icon="filter"></span>
+        <div class="ch-txt"><h2>Filters</h2><p>Apply to every action.</p></div>
+      </div>
+      <div class="card-body">
+        <div class="field col"><div class="lbl"><b>Languages</b><small>Nothing selected = every language. Posts with no detected language always pass.</small></div><div class="chips" data-path="general.languages" data-options="langs"></div></div>
+        <div class="field col"><div class="lbl"><b>Never touch posts containing</b> <em class="count" data-count="general.blockKeywords"></em><small>One word or phrase per line (or comma-separated). Also checks the handle and display name.</small></div><textarea data-path="general.blockKeywords" data-list rows="4" placeholder="giveaway&#10;airdrop&#10;follow back"></textarea></div>
+        <div class="field col"><div class="lbl"><b>Only posts containing</b> <em class="count" data-count="general.onlyKeywords"></em><small>Empty = all posts.</small></div><textarea data-path="general.onlyKeywords" data-list rows="3" placeholder="ai&#10;startup&#10;solana"></textarea></div>
+      </div>
+    </section>
+
+    <!-- ============ REPLY ============ -->
+    <section class="card" id="reply">
+      <div class="card-head">
+        <span class="badge" data-icon="message"></span>
+        <div class="ch-txt"><h2>Replies</h2><p>When Aurora writes under a post.</p></div>
+        <input type="checkbox" class="switch" data-path="reply.enabled" />
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="lbl"><b>Posted less than</b></div><select data-path="reply.maxAgeMin" data-num data-options="age"></select></div>
+        <div class="field"><div class="lbl"><b>Max replies to the same account</b><small>Over a rolling 24 hours.</small></div><input type="number" min="0" data-path="reply.maxPerUser24h" /></div>
+        <div class="field"><div class="lbl"><b>Author’s followers</b><small>Empty max = no limit.</small></div><div class="pair"><input type="number" min="0" data-path="reply.followersMin" /><span>to</span><input type="number" min="0" data-path="reply.followersMax" data-empty0 placeholder="∞" /></div></div>
+        <div class="field"><div class="lbl"><b>Relationship</b></div><div class="seg" data-path="reply.followStatus" data-options="follow"></div></div>
+        <div class="field"><div class="lbl"><b>Verified accounts only</b></div><input type="checkbox" class="switch" data-path="reply.verifiedOnly" /></div>
+        <div class="field"><div class="lbl"><b>Existing replies, at least</b><small>Avoids replying into the void.</small></div><input type="number" min="0" data-path="reply.minReplies" /></div>
+        <div class="field"><div class="lbl"><b>Words in the post, at least</b></div><input type="number" min="0" data-path="reply.minWords" /></div>
+        <div class="field col"><div class="lbl"><b>Ignore both minimums if the post contains</b> <em class="count" data-count="reply.bypassKeywords"></em></div><textarea data-path="reply.bypassKeywords" data-list rows="2" placeholder="gm&#10;gn"></textarea></div>
+      </div>
+    </section>
+
+    <!-- ============ LIKE ============ -->
+    <section class="card" id="like">
+      <div class="card-head">
+        <span class="badge" data-icon="heart"></span>
+        <div class="ch-txt"><h2>Likes</h2><p>The easiest way to get noticed.</p></div>
+        <input type="checkbox" class="switch" data-path="like.enabled" />
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="lbl"><b>Posted less than</b></div><select data-path="like.maxAgeMin" data-num data-options="age"></select></div>
+        <div class="field"><div class="lbl"><b>Author’s followers</b></div><div class="pair"><input type="number" min="0" data-path="like.followersMin" /><span>to</span><input type="number" min="0" data-path="like.followersMax" data-empty0 placeholder="∞" /></div></div>
+        <div class="field"><div class="lbl"><b>Relationship</b></div><div class="seg" data-path="like.followStatus" data-options="follow"></div></div>
+        <div class="field"><div class="lbl"><b>Verified accounts only</b></div><input type="checkbox" class="switch" data-path="like.verifiedOnly" /></div>
+        <div class="field"><div class="lbl"><b>Always like when Aurora replies</b></div><input type="checkbox" class="switch" data-path="like.forceIfReply" /></div>
+        <div class="field"><div class="lbl"><b>Always like when Aurora reposts</b></div><input type="checkbox" class="switch" data-path="like.forceIfRetweet" /></div>
+      </div>
+    </section>
+
+    <!-- ============ FOLLOW ============ -->
+    <section class="card" id="follow">
+      <div class="card-head">
+        <span class="badge" data-icon="userPlus"></span>
+        <div class="ch-txt"><h2>Follows</h2><p>Follow the accounts you engage with.</p></div>
+        <input type="checkbox" class="switch" data-path="follow.enabled" />
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="lbl"><b>Author’s followers</b></div><div class="pair"><input type="number" min="0" data-path="follow.followersMin" /><span>to</span><input type="number" min="0" data-path="follow.followersMax" data-empty0 placeholder="∞" /></div></div>
+        <div class="field"><div class="lbl"><b>Relationship</b><small>“Follows you” = automatic follow-back.</small></div><div class="seg" data-path="follow.followStatus" data-options="follow"></div></div>
+        <div class="field"><div class="lbl"><b>Verified accounts only</b></div><input type="checkbox" class="switch" data-path="follow.verifiedOnly" /></div>
+        <div class="field"><div class="lbl"><b>Only follow when Aurora also replies</b></div><input type="checkbox" class="switch" data-path="follow.onlyIfReply" /></div>
+      </div>
+    </section>
+
+    <!-- ============ RETWEET ============ -->
+    <section class="card" id="retweet">
+      <div class="card-head">
+        <span class="badge" data-icon="repeat"></span>
+        <div class="ch-txt"><h2>Reposts</h2><p>Share posts that are already taking off.</p></div>
+        <input type="checkbox" class="switch" data-path="retweet.enabled" />
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="lbl"><b>Posted less than</b></div><select data-path="retweet.maxAgeMin" data-num data-options="age"></select></div>
+        <div class="field"><div class="lbl"><b>Author’s followers</b></div><div class="pair"><input type="number" min="0" data-path="retweet.followersMin" /><span>to</span><input type="number" min="0" data-path="retweet.followersMax" data-empty0 placeholder="∞" /></div></div>
+        <div class="field"><div class="lbl"><b>Relationship</b></div><div class="seg" data-path="retweet.followStatus" data-options="follow"></div></div>
+        <div class="field"><div class="lbl"><b>Verified accounts only</b></div><input type="checkbox" class="switch" data-path="retweet.verifiedOnly" /></div>
+        <div class="field"><div class="lbl"><b>Existing reposts, at least</b></div><input type="number" min="0" data-path="retweet.minRetweets" /></div>
+        <div class="field"><div class="lbl"><b>Bookmarks, at least</b></div><input type="number" min="0" data-path="retweet.minBookmarks" /></div>
+      </div>
+    </section>
+
+    <!-- ============ BOOKMARK ============ -->
+    <section class="card" id="bookmark">
+      <div class="card-head">
+        <span class="badge" data-icon="bookmark"></span>
+        <div class="ch-txt"><h2>Bookmarks</h2><p>Save the posts you want more of. X learns from your bookmarks and shows you more of the same.</p></div>
+        <input type="checkbox" class="switch" data-path="bookmark.enabled" />
+      </div>
+      <div class="card-body">
+        <div class="field col"><div class="lbl"><b>Topics you want more of</b> <em class="count" data-count="bookmark.topics"></em><small>One per line: themes, words or names. Empty + AI = any post with real substance.</small></div><textarea data-path="bookmark.topics" data-list rows="3" placeholder="ai agents&#10;solana&#10;ui design"></textarea></div>
+        <div class="field col"><div class="lbl"><b>How Aurora picks</b><small>AI: a post with a topic word is saved right away, the others are read by Haiku (≈ $0.02 per 1,000 posts, whatever model you picked). Keywords: free, only posts with a topic word.</small></div><div class="seg" data-path="bookmark.judge" data-options="judge"></div></div>
+        <div class="field"><div class="lbl"><b>Posted less than</b></div><select data-path="bookmark.maxAgeMin" data-num data-options="age"></select></div>
+        <div class="field"><div class="lbl"><b>Likes, at least</b></div><input type="number" min="0" data-path="bookmark.minLikes" /></div>
+        <div class="field"><div class="lbl"><b>Author’s followers</b></div><div class="pair"><input type="number" min="0" data-path="bookmark.followersMin" /><span>to</span><input type="number" min="0" data-path="bookmark.followersMax" data-empty0 placeholder="∞" /></div></div>
+        <div class="field"><div class="lbl"><b>Verified accounts only</b></div><input type="checkbox" class="switch" data-path="bookmark.verifiedOnly" /></div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Aurora acts from your account, as if you clicked yourself. Keep a reasonable pace: X can limit or suspend accounts that automate too much.</p>
+      <button class="ghost danger" id="reset" type="button">Reset settings</button>
+    </footer>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="syfer-pro.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

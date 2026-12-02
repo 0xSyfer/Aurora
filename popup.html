@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>Aurora</title>
+  <link rel="icon" type="image/png" href="icons/icon32.png" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand">Aurora <span class="ver" id="ver"></span></div>
+      <button class="icon-btn" id="openOptions" title="Settings"></button>
+    </header>
+
+    <section class="hero">
+      <div class="mascot" id="mascot"></div>
+      <div class="hero-txt">
+        <h1 id="headline">Let’s grow your X</h1>
+        <p id="activity"></p>
+      </div>
+    </section>
+
+    <div class="notice" id="notice" hidden>
+      <span class="n-ic"></span>
+      <div class="n-body"><b id="noticeTitle"></b><span id="noticeText"></span></div>
+      <button class="n-btn" id="noticeBtn" hidden></button>
+    </div>
+
+    <button class="cta" id="toggle"></button>
+
+    <section class="card session">
+      <div class="row"><span>Current session</span><b id="sessionTxt">—</b></div>
+      <div class="bar"><i id="sessionBar"></i></div>
+      <div class="row sub"><span id="sessionsTotal">0 / 50 sessions</span><span id="countdown"></span></div>
+    </section>
+
+    <section class="grid">
+      <div class="stat" style="--c:#FF5FA2"><span class="s-ic" data-icon="heart"></span><b data-k="likes">0</b><span>Likes</span></div>
+      <div class="stat" style="--c:#5EC8FF"><span class="s-ic" data-icon="message"></span><b data-k="replies">0</b><span>Replies</span></div>
+      <div class="stat" style="--c:#7FFBD9"><span class="s-ic" data-icon="userPlus"></span><b data-k="follows">0</b><span>Follows</span></div>
+      <div class="stat" style="--c:#3DDC97"><span class="s-ic" data-icon="repeat"></span><b data-k="retweets">0</b><span>Reposts</span></div>
+      <div class="stat" style="--c:#8FB4FF"><span class="s-ic" data-icon="bookmark"></span><b data-k="bookmarks">0</b><span>Saves</span></div>
+    </section>
+
+    <footer class="foot">
+      <span id="cost">AI today: $0.00</span>
+      <span class="inf" id="quota">Unlimited replies</span>
+    </footer>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="syfer-pro.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
