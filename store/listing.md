@@ -8,14 +8,16 @@ folder (`npm run store` in syfer-pay renders them again; `npm run listings` rewr
 
 ## Store listing
 - **Name** (from the manifest): Aurora: your X agent
-- **Summary** (116/132): Your X agent: AI replies in your own voice, plus likes, follows and reposts on autopilot. Bring your own Claude key.
+- **Summary** (from the manifest, read-only in the dashboard): Your X agent: AI replies in your voice, plus likes, follows and reposts on autopilot. You bring the AI key.
 - **Category**: Lifestyle › Social Networking
 - **Language**: English
 - **Icon**: icon-128.png
 - **Screenshots** (1280×800): screenshot-1.png, screenshot-2.png, screenshot-3.png
 - **Small promo tile** (440×280): promo-small.png
 - **Marquee promo tile** (1400×560): promo-marquee.png
-- **Official URL / Homepage**: https://syfer.fun/aurora/
+- **Homepage URL**: https://syfer.fun/aurora/
+- **Official URL**: syfer.fun, once the site is verified in Google Search Console (optional: leave it empty until then)
+- **Mature content**: No
 - **Support URL**: https://github.com/0xSyfer/Aurora/issues
 
 ### Description
@@ -31,7 +33,7 @@ Aurora reads each post the way you see it, thinks like someone from the author�
 
 FREE: 10 AI replies a day, in your voice · 40 autopilot actions a day · Manual mode in every reply box · Haiku brain (bring your own key).
 PRO ($12/month or $99 once): Unlimited AI replies · Unlimited autopilot: likes, replies, follows, reposts · Sonnet and Opus brains · AI bookmarks that train your feed.
-Want every Syfer app? Fusion unlocks Aurora, Flock, Snip, Sniff and Pyre: $24/month or $199 once.
+Want every Syfer app? Fusion unlocks Pro in Aurora, Flock and Snip, plus Sniff and Pyre as they arrive: $24/month or $199 once.
 
 PRIVATE BY DESIGN
 • No X password, ever
@@ -45,15 +47,36 @@ Privacy: https://syfer.fun/apps/privacy/#aurora
 Not affiliated with X Corp.
 ```
 
-## Privacy practices
-- **Single purpose**: Aurora writes and posts replies on X in the user’s own voice, and likes, follows and reposts for them, in the user’s X tab.
-- **storage**: Saves the settings, lists and results on the user’s computer, and the Pro license key if they buy one.
-- **https://x.com/***: The extension works on X: it reads the pages the user opens and acts in their own logged-in X tab.
-- **https://twitter.com/***: Same as x.com, for users still on the twitter.com address.
-- **https://pbs.twimg.com/***: Loads the pictures in a post (up to two) so the AI can understand it before replying.
-- **https://api.anthropic.com/***: Sends the post to Claude, with the user’s own API key, to write the reply.
-- **externally_connectable (https://syfer.fun/*)**: lets the Syfer checkout page hand the Pro key to the extension after payment. Only that site can talk to it, and only to activate a key or ask the plan.
-- **Remote code**: No, I am not using remote code.
-- **Data usage**: tick *Website content* (the extension reads the X pages the user opens, and sends the post to Anthropic with the user’s own key) and *Personally identifiable information* (only the email the user types to restore a lost Pro key, used once to find the purchase at Stripe, never stored).
-- **Certify**: not sold to third parties · not used for purposes unrelated to the single purpose · not used for creditworthiness or lending.
-- **Privacy policy URL**: https://syfer.fun/apps/privacy/#aurora
+## Privacy (the dashboard's Privacy tab, in its order)
+
+**Single purpose description**
+```
+Aurora writes and posts replies on X in the user’s own voice, and likes, follows and reposts for them, in the user’s X tab.
+```
+
+**storage justification**
+```
+Saves the settings, lists and results on the user’s computer, and the Pro license key if they buy one.
+```
+
+**Host permission justification**
+```
+x.com: The extension works on X: it reads the pages the user opens and acts in their own logged-in X tab. twitter.com: Same as x.com, for users still on the twitter.com address. pbs.twimg.com: Loads the pictures in a post (up to two) so the AI can understand it before replying. api.anthropic.com: Sends the post to Claude, with the user’s own API key, to write the reply.
+```
+
+**Data usage**: tick these boxes, and only these:
+- **Personally identifiable information**: only the email the user types to restore a lost Pro key, sent once to Syfer Pay to find the purchase at Stripe, never stored.
+- **Financial and payment information**: only the Stripe receipt number typed with that email, for the same lookup. Payment itself happens on Stripe’s page, never in the extension.
+- **Authentication information**: the user’s own Anthropic API key, kept in Chrome’s storage on their computer and sent only to api.anthropic.com to write replies.
+- **Website content**: the extension reads the X pages the user opens, and sends a post (text, up to two pictures, author info) to Anthropic with the user’s own key to write the reply.
+
+Leave the others empty: health, personal communications, location, web history, user activity.
+
+**Certifications**: tick all three (not sold or transferred to third parties · not used for anything unrelated to the single purpose · not used for creditworthiness or lending).
+
+**Privacy policy URL**
+```
+https://syfer.fun/apps/privacy/#aurora
+```
+
+If the dashboard asks about remote code: No, the extension runs only the code in its package.
